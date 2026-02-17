@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroOS | Your Name</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron', sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050510;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* VIDEO BACKGROUND */
+video{
+    position:fixed;
+    right:0;
+    bottom:0;
+    min-width:100%;
+    min-height:100%;
+    object-fit:cover;
+    z-index:-2;
+    opacity:0.35;
+}
+
+/* PARTICLES */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    padding:12px 10%;
+    display:flex;
+    justify-content:space-between;
+    backdrop-filter:blur(10px);
+    background:rgba(0,0,0,0.3);
+    z-index:1000;
+}
+
+nav h2{ color:#00f7ff; font-size:18px; }
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:15px;
+    font-size:14px;
+    transition:0.3s;
+}
+nav a:hover{ color:#00f7ff; }
+
+/* SECTION (COMPACT) */
+section{
+    min-height:auto;
+    padding:60px 10%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+/* PROFILE */
+.profile-pic{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #00f7ff;
+    box-shadow:0 0 25px #00f7ff;
+    margin-bottom:20px;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+.glow{
+    color:#00f7ff;
+    text-shadow:0 0 15px #00f7ff;
+}
+
+h1{ margin-bottom:15px; }
+
+/* BUTTON */
+.btn{
+    margin-top:20px;
+    padding:10px 25px;
+    border:2px solid #00f7ff;
+    background:transparent;
+    color:#00f7ff;
+    cursor:pointer;
+    transition:0.3s;
+}
+.btn:hover{
+    background:#00f7ff;
+    color:black;
+}
+
+/* PROJECTS */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    width:100%;
+}
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(0,255,255,0.2);
+    padding:20px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    transition:0.3s;
+}
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00f7ff;
+}
+
+/* SKILLS */
+.skill{
+    width:100%;
+    margin:12px 0;
+    text-align:left;
+}
+
+.progress{
+    background:rgba(255,255,255,0.1);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:10px;
+    width:0;
+    background:#00f7ff;
+    box-shadow:0 0 10px #00f7ff;
+    transition:width 2s ease;
+}
+
+/* CONTACT */
+.contact-box{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    width:100%;
+    max-width:450px;
+}
+
+.contact-box p{
+    margin:10px 0;
+    font-size:14px;
+}
+
+.social a{
+    margin:0 8px;
+    color:#00f7ff;
+    text-decoration:none;
+    font-size:16px;
+}
+
+/* REVEAL */
+.reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition:0.8s;
+}
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop>
+    <source src="background.mp4" type="video/mp4">
+</video>
+
+<canvas id="particles"></canvas>
+
+<nav>
+    <h2>NeuroOS</h2>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+    <img src="PIC.jpeg" class="profile-pic">
+    <h1>I am <span class="glow">Sinchana.R</span></h1>
+    <h2>Building <span id="dynamic"></span></h2>
+    <button class="btn" onclick="document.getElementById('projects').scrollIntoView()">My Details</button>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+    <h1 class="glow">Projects</h1>
+    <div class="projects">
+        <div class="card">
+            <h3>ATM Machine simulation</h3>
+            <p>Java Tech Stack</p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+    <h1 class="glow">Skills Matrix</h1>
+
+    <div class="skill">
+        <p>UI/UX</p>
+        <div class="progress"><div class="progress-bar" data-width="70%"></div></div>
+    </div>
+
+    <div class="skill">
+        <p>Python</p>
+        <div class="progress"><div class="progress-bar" data-width="60%"></div></div>
+    </div>
+
+    <div class="skill">
+        <p>Java</p>
+        <div class="progress"><div class="progress-bar" data-width="50%"></div></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+    <h1 class="glow">Connect With Me</h1>
+    <div class="contact-box">
+        <p>Email: sinchanaraj2006@email.com</p>
+        <p>Phone: 7892007754</p>
+        <div class="social">
+            <a href="https://www.linkedin.com/in/sinchana-r-5405b3337" target="_blank">LinkedIn</a>
+            <a href="https://github.com/sinchanaraj2006-code" target="_blank">GitHub</a>
+        </div>
+    </div>
+</section>
+
+<script>
+// Typing Effect
+const words=["Bridging the Gap Between Binary and Business","Logic + Strategy.","Creative Intelligence"];
+let i=0,j=0,currentWord="",isDeleting=false;
+const dynamic=document.getElementById("dynamic");
+
+function type(){
+currentWord=words[i];
+if(!isDeleting){
+dynamic.textContent=currentWord.substring(0,j++);
+if(j>currentWord.length){isDeleting=true;setTimeout(type,1000);return;}
+}else{
+dynamic.textContent=currentWord.substring(0,j--);
+if(j===0){isDeleting=false;i=(i+1)%words.length;}
+}
+setTimeout(type,isDeleting?50:100);
+}
+type();
+
+// Reveal + Skill Animation
+function reveal(){
+document.querySelectorAll(".reveal").forEach(el=>{
+const windowHeight=window.innerHeight;
+const elementTop=el.getBoundingClientRect().top;
+if(elementTop<windowHeight-80){
+el.classList.add("active");
+el.querySelectorAll(".progress-bar").forEach(bar=>{
+bar.style.width=bar.getAttribute("data-width");
+});
+}
+});
+}
+window.addEventListener("scroll",reveal);
+
+// PARTICLES
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particlesArray=[];
+
+class Particle{
+constructor(){
+this.x=Math.random()*canvas.width;
+this.y=Math.random()*canvas.height;
+this.size=Math.random()*2;
+this.speedX=Math.random()*1-0.5;
+this.speedY=Math.random()*1-0.5;
+}
+update(){
+this.x+=this.speedX;
+this.y+=this.speedY;
+if(this.x<0||this.x>canvas.width) this.speedX*=-1;
+if(this.y<0||this.y>canvas.height) this.speedY*=-1;
+}
+draw(){
+ctx.fillStyle="#00f7ff";
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+ctx.fill();
+}
+}
+
+function init(){
+particlesArray=[];
+for(let i=0;i<100;i++){
+particlesArray.push(new Particle());
+}
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particlesArray.forEach(p=>{p.update();p.draw();});
+requestAnimationFrame(animate);
+}
+
+init();
+animate();
+</script>
+
+</body>
+</html>
